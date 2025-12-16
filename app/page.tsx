@@ -1,49 +1,794 @@
+import type { ReactNode } from "react";
+
+const BOOKING_URL = "https://cal.com/madeea/discovery";
+const CONTACT_EMAIL = "hello@madeea.io";
+
+function Container({ children }: { children: ReactNode }) {
+  return <div className="mx-auto w-full max-w-6xl px-6">{children}</div>;
+}
+
+type ButtonLinkProps = {
+  href: string;
+  children: ReactNode;
+  className?: string;
+  target?: string;
+  rel?: string;
+  ariaLabel?: string;
+};
+
+function PrimaryButton({
+  href,
+  children,
+  className = "",
+  target,
+  rel,
+  ariaLabel,
+}: ButtonLinkProps) {
+  return (
+    <a
+      href={href}
+      target={target}
+      rel={rel}
+      aria-label={ariaLabel}
+      className={
+        "inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-medium tracking-wide text-black transition hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black " +
+        className
+      }
+    >
+      {children}
+    </a>
+  );
+}
+
+function SecondaryButton({
+  href,
+  children,
+  className = "",
+  target,
+  rel,
+  ariaLabel,
+}: ButtonLinkProps) {
+  return (
+    <a
+      href={href}
+      target={target}
+      rel={rel}
+      aria-label={ariaLabel}
+      className={
+        "inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium tracking-wide text-white/90 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black " +
+        className
+      }
+    >
+      {children}
+    </a>
+  );
+}
+
+function SectionHeading({
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="mx-auto max-w-2xl text-center">
+      <p className="text-xs font-medium tracking-[0.26em] text-cyan-200/70">
+        {eyebrow}
+      </p>
+      <h2 className="mt-4 text-balance text-3xl font-semibold leading-tight tracking-tight text-white md:text-4xl">
+        {title}
+      </h2>
+      <p className="mt-4 text-pretty text-base leading-relaxed text-white/70">
+        {description}
+      </p>
+    </div>
+  );
+}
+
+function Card({
+  title,
+  description,
+  bullets,
+}: {
+  title: string;
+  description: string;
+  bullets: string[];
+}) {
+  return (
+    <article className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-white/15 hover:bg-white/[0.05]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 h-56 w-56 rounded-full bg-cyan-300/10 blur-3xl opacity-0 transition group-hover:opacity-100"
+      />
+      <h3 className="text-lg font-semibold tracking-tight text-white">
+        {title}
+      </h3>
+      <p className="mt-2 text-sm leading-relaxed text-white/70">
+        {description}
+      </p>
+      <ul className="mt-5 space-y-2 text-sm text-white/75">
+        {bullets.map((b) => (
+          <li key={b} className="flex gap-3">
+            <span
+              aria-hidden="true"
+              className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-cyan-200/70"
+            />
+            <span>{b}</span>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-6">
+        <a
+          href="#schedule"
+          className="inline-flex items-center gap-2 text-sm font-medium text-cyan-200/80 transition hover:text-cyan-100"
+        >
+          Schedule a diagnostic call
+          <span aria-hidden="true" className="transition group-hover:translate-x-0.5">
+            →
+          </span>
+        </a>
+      </div>
+    </article>
+  );
+}
+
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-center gap-8 py-32 px-16 bg-white dark:bg-black">
-        <svg
-          viewBox="0 0 69 26"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="fill-black dark:fill-white"
+    <div id="top" className="min-h-screen bg-black text-white">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-6 focus:z-[60] focus:rounded-lg focus:bg-black focus:px-4 focus:py-2 focus:text-sm focus:text-white focus:ring-2 focus:ring-cyan-300/60"
+      >
+        Skip to content
+      </a>
+
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-black/60 backdrop-blur">
+        <Container>
+          <nav
+            aria-label="Primary"
+            className="flex items-center justify-between py-4"
+          >
+            <a href="#top" className="flex items-center gap-3">
+              <span className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-lg border border-white/10 bg-white/5">
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(103,232,249,0.18),transparent_60%)]"
+                />
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="relative h-4 w-4 fill-none stroke-cyan-200/80"
+                >
+                  <path
+                    d="M4 7h6m4 0h6M7 7v10m10-10v10M4 17h6m4 0h6"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+              <span className="leading-tight">
+                <span className="block text-sm font-semibold tracking-wide">
+                  Madeea
+                </span>
+                <span className="block text-xs text-white/60">madeea.io</span>
+              </span>
+            </a>
+
+            <div className="hidden items-center gap-8 text-sm text-white/70 md:flex">
+              <a
+                href="#capabilities"
+                className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              >
+                Capabilities
+              </a>
+              <a
+                href="#process"
+                className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              >
+                How it works
+              </a>
+              <a
+                href="#results"
+                className="transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              >
+                Results
+              </a>
+              <a
+                href="#schedule"
+                className="rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              >
+                Schedule Discovery Call
+              </a>
+            </div>
+
+            <a
+              href="#schedule"
+              className="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/60 focus-visible:ring-offset-2 focus-visible:ring-offset-black md:hidden"
+            >
+              Schedule
+            </a>
+          </nav>
+        </Container>
+      </header>
+
+      <main id="main">
+        <section className="relative overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(103,232,249,0.12),transparent_55%),radial-gradient(circle_at_80%_20%,rgba(99,102,241,0.12),transparent_50%),radial-gradient(circle_at_50%_70%,rgba(255,255,255,0.06),transparent_60%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:72px_72px]"
+          />
+
+          <Container>
+            <div className="relative grid gap-12 py-20 md:grid-cols-2 md:items-center md:py-28">
+              <div>
+                <p className="text-xs font-medium tracking-[0.26em] text-white/60">
+                  CUSTOM AI INFRASTRUCTURE FOR OPERATIONS
+                </p>
+                <h1 className="mt-5 text-balance text-4xl font-semibold leading-tight tracking-tight text-white md:text-5xl">
+                  Invisible AI systems quietly running your business better
+                </h1>
+                <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-white/70 md:text-lg">
+                  We build and operate AI infrastructure that eliminates the day-to-day
+                  friction across inventory, production, logistics, and distribution.
+                  Your team gets accurate visibility, fewer handoffs, and smoother
+                  execution—without adding a new tool everyone has to babysit.
+                </p>
+
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+                  <PrimaryButton href="#schedule">Schedule Discovery Call</PrimaryButton>
+                  <SecondaryButton href="#capabilities">
+                    Explore capabilities
+                  </SecondaryButton>
+                </div>
+
+                <dl className="mt-10 grid grid-cols-2 gap-6 sm:max-w-md">
+                  <div>
+                    <dt className="text-xs font-medium tracking-wide text-white/60">
+                      Delivery
+                    </dt>
+                    <dd className="mt-1 text-sm text-white/85">
+                      Designed, deployed, supported
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-medium tracking-wide text-white/60">
+                      Fit
+                    </dt>
+                    <dd className="mt-1 text-sm text-white/85">
+                      Built around your systems
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="relative">
+                <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03]">
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(103,232,249,0.18),transparent_60%),radial-gradient(circle_at_70%_80%,rgba(99,102,241,0.16),transparent_55%)]"
+                  />
+                  <div className="relative p-6 sm:p-10">
+                    <p className="text-xs font-medium tracking-[0.22em] text-white/55">
+                      OPERATIONS CONTROL VIEW
+                    </p>
+                    <p className="mt-4 text-sm leading-relaxed text-white/70">
+                      A quiet layer of intelligence that observes, predicts, and
+                      coordinates—so your team spends less time chasing updates and
+                      more time making decisions.
+                    </p>
+
+                    <div className="mt-8 grid grid-cols-2 gap-4">
+                      {[
+                        {
+                          label: "Inventory signals",
+                          value: "Real-time stock confidence",
+                        },
+                        {
+                          label: "Production flow",
+                          value: "Bottlenecks surfaced early",
+                        },
+                        {
+                          label: "Logistics health",
+                          value: "Routes adapt to reality",
+                        },
+                        {
+                          label: "Distribution",
+                          value: "Delivery performance tracked",
+                        },
+                      ].map((item) => (
+                        <div
+                          key={item.label}
+                          className="rounded-2xl border border-white/10 bg-black/40 p-4"
+                        >
+                          <p className="text-xs font-medium text-white/60">
+                            {item.label}
+                          </p>
+                          <p className="mt-2 text-sm font-semibold text-white">
+                            {item.value}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-8 rounded-2xl border border-white/10 bg-black/40 p-4">
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 640 140"
+                        className="h-20 w-full"
+                      >
+                        <defs>
+                          <linearGradient
+                            id="flow"
+                            x1="0"
+                            y1="0"
+                            x2="1"
+                            y2="0"
+                          >
+                            <stop offset="0" stopColor="rgba(103,232,249,0.0)" />
+                            <stop
+                              offset="0.35"
+                              stopColor="rgba(103,232,249,0.55)"
+                            />
+                            <stop
+                              offset="0.7"
+                              stopColor="rgba(99,102,241,0.45)"
+                            />
+                            <stop offset="1" stopColor="rgba(99,102,241,0.0)" />
+                          </linearGradient>
+                        </defs>
+                        <path
+                          d="M30 90c70-60 150-60 220-10s150 70 360-35"
+                          fill="none"
+                          stroke="url(#flow)"
+                          strokeWidth="2"
+                        />
+                        {[
+                          { x: 30, y: 90 },
+                          { x: 180, y: 40 },
+                          { x: 320, y: 60 },
+                          { x: 480, y: 95 },
+                          { x: 610, y: 45 },
+                        ].map((p, idx) => (
+                          <g key={`${p.x}-${p.y}`}>
+                            <circle
+                              cx={p.x}
+                              cy={p.y}
+                              r={10}
+                              fill="rgba(255,255,255,0.06)"
+                              stroke="rgba(255,255,255,0.18)"
+                            />
+                            <circle
+                              cx={p.x}
+                              cy={p.y}
+                              r={4}
+                              fill={idx % 2 === 0 ? "rgba(103,232,249,0.7)" : "rgba(99,102,241,0.7)"}
+                            />
+                          </g>
+                        ))}
+                      </svg>
+                      <p className="mt-3 text-xs text-white/55">
+                        Signals flow across your stack—quietly, continuously.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        <section id="capabilities" className="border-t border-white/10 py-20">
+          <Container>
+            <SectionHeading
+              eyebrow="OPERATIONAL CAPABILITIES"
+              title="Where invisible systems make the biggest difference"
+              description="Designed to reduce operational noise and increase certainty—so teams can execute with fewer exceptions and clearer accountability."
+            />
+
+            <div className="mt-12 grid gap-6 md:grid-cols-2">
+              <Card
+                title="Inventory management"
+                description="Stay ahead of stock-outs and dead stock with real-time visibility across locations and predictable replenishment."
+                bullets={[
+                  "Live inventory accuracy you can trust",
+                  "Demand forecasting grounded in your data",
+                  "Stock optimization without constant manual overrides",
+                ]}
+              />
+              <Card
+                title="Production optimization"
+                description="Reduce delay and rework by surfacing bottlenecks early and automating routine coordination."
+                bullets={[
+                  "Fewer bottlenecks and clearer throughput",
+                  "Automated exception handling",
+                  "Decisions driven by real constraints",
+                ]}
+              />
+              <Card
+                title="Logistics automation"
+                description="Align routing, tracking, and dispatch with what is actually happening on the ground—minute by minute."
+                bullets={[
+                  "Smarter routes and fewer late deliveries",
+                  "Shipment tracking that updates automatically",
+                  "Better utilization across carriers and fleets",
+                ]}
+              />
+              <Card
+                title="Distribution tracking"
+                description="Measure delivery performance and close the loop with real-time confirmation and operational metrics."
+                bullets={[
+                  "Real-time delivery visibility",
+                  "Confirmation and proof-of-delivery workflows",
+                  "Performance reporting by lane, hub, and carrier",
+                ]}
+              />
+              <div className="md:col-span-2">
+                <Card
+                  title="Integration layer"
+                  description="Connect ERPs, WMS, TMS, and spreadsheets into a single operational picture—without ripping and replacing."
+                  bullets={[
+                    "Secure data pipelines built around your stack",
+                    "Clean, consistent operational definitions",
+                    "A foundation for real-time visibility and automation",
+                  ]}
+                />
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        <section id="process" className="border-t border-white/10 py-20">
+          <Container>
+            <SectionHeading
+              eyebrow="HOW IT WORKS"
+              title="A calm process that respects operations"
+              description="We approach delivery as a partnership: understand the constraints, design around the real workflow, deploy safely, and stay responsible for outcomes."
+            />
+
+            <ol className="mt-12 grid gap-6 md:grid-cols-4">
+              {[
+                {
+                  step: "01",
+                  title: "Analysis",
+                  text: "We map your current flow, where decisions break down, and what data is missing when it matters.",
+                },
+                {
+                  step: "02",
+                  title: "Design",
+                  text: "We design the system around your stack—data pipelines, models, and automation points with clear ownership.",
+                },
+                {
+                  step: "03",
+                  title: "Deployment",
+                  text: "We ship in controlled phases with monitoring, guardrails, and measurable operational outcomes.",
+                },
+                {
+                  step: "04",
+                  title: "Support",
+                  text: "We operate what we build—continuous improvement, reliability, and a single accountable partner.",
+                },
+              ].map((s) => (
+                <li
+                  key={s.step}
+                  className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="absolute -right-20 -top-20 h-44 w-44 rounded-full bg-cyan-300/10 blur-3xl"
+                  />
+                  <p className="relative text-xs font-medium tracking-[0.22em] text-white/60">
+                    {s.step}
+                  </p>
+                  <h3 className="relative mt-3 text-lg font-semibold tracking-tight text-white">
+                    {s.title}
+                  </h3>
+                  <p className="relative mt-2 text-sm leading-relaxed text-white/70">
+                    {s.text}
+                  </p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <PrimaryButton href="#schedule">Schedule Discovery Call</PrimaryButton>
+              <SecondaryButton href="#results">See results</SecondaryButton>
+            </div>
+          </Container>
+        </section>
+
+        <section id="results" className="border-t border-white/10 py-20">
+          <Container>
+            <SectionHeading
+              eyebrow="CREDIBILITY"
+              title="Measured in operational outcomes"
+              description="When invisible systems work, the signal is clear: fewer exceptions, faster cycles, and better decisions at every handoff."
+            />
+
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {[
+                {
+                  kpi: "94%",
+                  label: "Inventory accuracy",
+                  detail: "Improved visibility and fewer reconciliation cycles",
+                },
+                {
+                  kpi: "40%",
+                  label: "Faster fulfillment",
+                  detail: "Reduced handoffs and real-time coordination",
+                },
+                {
+                  kpi: "$2.5M",
+                  label: "Annual savings",
+                  detail: "Optimized production cycles and less rework",
+                },
+              ].map((s) => (
+                <div
+                  key={s.label}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+                >
+                  <p className="text-3xl font-semibold tracking-tight text-white">
+                    {s.kpi}
+                  </p>
+                  <p className="mt-2 text-sm font-medium text-white/80">
+                    {s.label}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/65">
+                    {s.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {[
+                {
+                  quote:
+                    "They understood our operations before proposing anything. The system now runs quietly in the background and the team trusts the numbers.",
+                  name: "Operations Director",
+                  org: "Distribution",
+                },
+                {
+                  quote:
+                    "We stopped chasing updates across tools. Our planners get the signal they need, and the noise has dropped dramatically.",
+                  name: "Head of Supply Chain",
+                  org: "Manufacturing",
+                },
+                {
+                  quote:
+                    "The partnership mindset made the difference. Deployment was disciplined, and the support has been consistently reliable.",
+                  name: "COO",
+                  org: "Logistics",
+                },
+              ].map((t) => (
+                <figure
+                  key={t.quote}
+                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
+                >
+                  <blockquote className="text-sm leading-relaxed text-white/75">
+                    “{t.quote}”
+                  </blockquote>
+                  <figcaption className="mt-5 text-sm">
+                    <span className="block font-medium text-white">{t.name}</span>
+                    <span className="block text-white/60">{t.org}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+
+            <div className="mt-12 rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:p-10">
+              <div className="grid gap-10 md:grid-cols-3 md:items-center">
+                <div className="md:col-span-2">
+                  <h3 className="text-xl font-semibold tracking-tight text-white">
+                    Built for long-term reliability
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-white/70">
+                    We focus on secure infrastructure, observable systems, and clear
+                    ownership—so the AI layer stays dependable when operations get busy.
+                  </p>
+                </div>
+                <dl className="grid grid-cols-2 gap-6">
+                  {[
+                    { k: "Implementations", v: "Multiple production deployments" },
+                    { k: "Focus", v: "Operations and supply chain" },
+                    { k: "Approach", v: "Partnership, not vendor" },
+                    { k: "Support", v: "Ongoing monitoring" },
+                  ].map((i) => (
+                    <div key={i.k}>
+                      <dt className="text-xs font-medium tracking-wide text-white/60">
+                        {i.k}
+                      </dt>
+                      <dd className="mt-2 text-sm text-white/85">{i.v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        <section
+          id="schedule"
+          className="border-t border-white/10 py-20"
         >
-          <path d="M13.7917 24.3604C12.4622 25.3549 10.7895 25.8884 8.82032 25.8884C6.66971 25.8884 4.87412 25.3543 3.47587 24.3604H13.7917Z"></path>
-          <path d="M27.8204 24.3604C26.802 25.2894 25.534 25.8884 24.1756 25.8884C22.4188 25.8884 21.02 25.339 20.108 24.3604H27.8204Z"></path>
-          <path d="M44.5726 24.3604C43.0194 25.3511 41.0762 25.8884 38.8367 25.8884C36.5972 25.8884 34.6541 25.3511 33.1008 24.3604H44.5726Z"></path>
-          <path d="M6.10452 21.7838C6.64469 22.5408 7.32257 23.0964 8.12748 23.4234H2.40008C1.94592 22.9414 1.55318 22.3936 1.22435 21.7838H6.10452Z"></path>
-          <path d="M15.9753 21.7838C15.6457 22.3936 15.2602 22.9415 14.8213 23.4234H11.8608C12.7015 23.0973 13.4264 22.543 14.0227 21.7838H15.9753Z"></path>
-          <path d="M23.2016 21.7838C23.3205 22.5267 23.6272 23.0906 24.0875 23.4234H19.4507C19.2008 22.9377 19.0348 22.3887 18.9611 21.7838H23.2016Z"></path>
-          <path d="M29.6415 21.7838C29.3929 22.3649 29.0672 22.9198 28.6798 23.4234H26.2913C26.809 23.0921 27.2884 22.5303 27.6965 21.7838H29.6415Z"></path>
-          <path d="M34.7756 21.7838C35.1876 22.498 35.7076 23.0447 36.3327 23.4234H31.8901C31.3725 22.9406 30.9182 22.3925 30.5327 21.7838H34.7756Z"></path>
-          <path d="M47.1403 21.7838C46.7548 22.3925 46.3005 22.9406 45.7829 23.4234H41.3477C41.9765 23.0447 42.5011 22.4979 42.9178 21.7838H47.1403Z"></path>
-          <path d="M4.97293 19.2072C5.1237 19.8073 5.31836 20.3552 5.55486 20.8468H0.788749C0.585257 20.3346 0.420002 19.7875 0.293988 19.2072H4.97293Z"></path>
-          <path d="M16.9458 19.2072C16.8042 19.7876 16.6278 20.3347 16.4179 20.8468H14.6376C14.9063 20.3562 15.1356 19.8083 15.3244 19.2072H16.9458Z"></path>
-          <path d="M23.146 20.8468H18.9172V19.2072H23.146V20.8468Z"></path>
-          <path d="M33.879 19.2072C33.9937 19.8097 34.1454 20.3562 34.3337 20.8468H30.0171C30.0067 20.8251 29.9961 20.8035 29.9859 20.7817C29.9802 20.8034 29.9741 20.8251 29.9682 20.8468H28.1326C28.3289 20.3505 28.4984 19.8012 28.6354 19.2072H33.879Z"></path>
-          <path d="M48.2582 19.2072C48.1017 19.7867 47.8998 20.3339 47.6561 20.8468H43.3651C43.5558 20.3562 43.71 19.8097 43.8264 19.2072H48.2582Z"></path>
-          <path d="M4.61127 16.6306C4.63883 17.207 4.69545 17.7543 4.78 18.2703H0.128844C0.056725 17.7466 0.0134713 17.1997 0 16.6306H4.61127Z"></path>
-          <path d="M17.2781 17.2464C17.2423 17.5969 17.1958 17.9383 17.1392 18.2703H15.5758C15.6704 17.8506 15.7479 17.4096 15.8073 16.9484L17.2781 17.2464Z"></path>
-          <path d="M23.146 18.2703H18.9172V16.6306H23.146V18.2703Z"></path>
-          <path d="M33.6225 16.6306C33.6374 17.2111 33.6755 17.7576 33.7361 18.2703H28.8183C28.902 17.7493 28.9618 17.2012 28.9946 16.6306H33.6225Z"></path>
-          <path d="M48.643 16.6306C48.6191 17.199 48.5595 17.7459 48.4664 18.2703H43.9719C44.0335 17.7576 44.072 17.211 44.0873 16.6306H48.643Z"></path>
-          <path d="M23.146 6.89115H28.9193V8.56739H23.146V15.6937H18.9172V8.56739H15.8592L16.4324 14.49L14.9983 14.6762C14.0055 9.75933 13.1963 8.00865 9.8132 7.85966C6.45181 7.85968 4.61542 10.5441 4.592 15.6937H0.00268892C0.175472 9.48821 3.32011 6.14613 8.93079 6.14613C9.77653 6.14614 10.7326 6.25781 11.8725 6.51853C13.152 6.78855 14.2702 6.89115 15.697 6.89115C19.7286 6.89112 21.3074 4.20914 22.0796 0H23.146V6.89115Z"></path>
-          <path d="M38.8367 6.14613C44.6383 6.14616 48.4971 9.86614 48.6497 15.6937H44.092C44.0101 10.6034 42.1785 7.97132 38.8367 7.97128C35.5308 7.97128 33.6998 10.6034 33.618 15.6937H29.0235C29.1761 9.86611 33.0351 6.14613 38.8367 6.14613Z"></path>
-          <path
-            fillRule="evenodd"
-            clipRule="evenodd"
-            d="M58.5142 19.14C59.5559 19.14 60.9024 19.5091 60.9532 22.5701H58.3236C57.7138 22.5701 57.3201 22.734 57.3709 23.3763C57.5233 25.2074 57.9934 25.385 58.6413 25.385C59.3145 25.385 59.937 25.18 60.2545 23.9229C60.28 23.8546 60.4706 23.8545 60.5468 23.8545C60.6103 23.8545 60.8389 23.8546 60.8135 23.9229C60.4197 25.6993 59.6702 26 58.6413 26C57.5996 26 55.9862 25.631 55.9862 22.5701C55.9862 19.4954 57.536 19.14 58.5142 19.14ZM58.5142 19.5773C57.9044 19.5773 57.4217 19.9736 57.3455 22.0917H59.5813C59.5051 19.9737 59.1367 19.5773 58.5142 19.5773Z"
-          ></path>
-          <path d="M63.258 19.2631C63.3215 19.2631 63.3342 19.4543 63.3342 19.509C63.3342 19.55 63.3216 19.7276 63.258 19.7276C62.6737 19.7276 62.7118 20.083 62.8262 20.5066C62.9913 21.1899 63.5121 22.9663 63.6137 23.4309C63.6391 23.5676 63.7662 23.5539 63.817 23.4309L65.0238 20.1786C65.0365 20.124 65.1763 20.124 65.2525 20.124C65.3287 20.124 65.4685 20.124 65.4939 20.1786L66.6625 23.4309C66.7006 23.5539 66.8404 23.5539 66.8658 23.4309L67.6661 20.5203C67.7931 20.083 67.8186 19.7276 67.2342 19.7276C67.1834 19.7276 67.1707 19.5773 67.1707 19.509C67.1707 19.427 67.1834 19.2631 67.2342 19.2631H68.9238C68.9746 19.2631 69 19.427 69 19.509C69 19.5773 68.9746 19.7276 68.9238 19.7276C68.3903 19.7276 68.2378 20.1239 68.1235 20.5339C67.9965 20.9438 66.5613 25.8484 66.5482 25.9043C66.5228 25.959 66.4339 25.959 66.3704 25.959C66.3069 25.959 66.2179 25.9317 66.2052 25.9043C66.1036 25.426 65.0619 22.6247 64.9222 22.1054C64.9095 21.9824 64.7443 21.9824 64.7062 22.1191C64.6554 22.2286 63.3347 25.8485 63.3216 25.9043C63.3089 25.959 63.2326 25.959 63.1564 25.959C63.0802 25.959 63.004 25.959 62.9786 25.9043L61.4033 20.5339C61.2763 20.0693 61.1111 19.7276 60.5649 19.7276C60.5268 19.7276 60.5014 19.591 60.5014 19.509C60.5014 19.4133 60.5268 19.2631 60.5649 19.2631H63.258Z"></path>
-          <path d="M53.2441 19.1264C54.0064 19.1264 55.2766 19.3724 55.2766 21.2718V24.5105C55.2766 24.9204 55.3275 25.3167 55.8991 25.3167C55.9499 25.3167 55.9627 25.4807 55.9627 25.549C55.9627 25.631 55.9499 25.795 55.8991 25.795H53.2823C53.2441 25.795 53.2187 25.6584 53.2187 25.5627C53.2187 25.4671 53.2314 25.3167 53.2823 25.3167C53.8666 25.3167 53.892 24.9204 53.892 24.5105V21.5178C53.892 19.9053 53.4347 19.8507 53.0536 19.8507C52.4184 19.8507 52.2024 20.3699 52.0119 20.7525V24.5105C52.0119 24.9341 52.0627 25.3167 52.6598 25.3167C52.7106 25.3167 52.7233 25.508 52.7233 25.549C52.7233 25.6037 52.6979 25.795 52.6598 25.795H49.8777C49.8269 25.795 49.8015 25.6583 49.8015 25.549C49.8015 25.4671 49.8269 25.3168 49.8777 25.3167C50.6526 25.3167 50.7034 24.9068 50.7034 24.5105V20.5476C50.7034 20.0693 50.5764 19.7413 49.8777 19.7413C49.8269 19.7413 49.8015 19.6047 49.8015 19.4954C49.8015 19.3861 49.8269 19.2631 49.8777 19.2631H51.6308C51.8213 19.2631 51.9611 19.3314 51.9992 19.673C52.0119 19.7687 52.0754 19.796 52.1389 19.7276C52.3422 19.4817 52.6598 19.1264 53.2441 19.1264Z"></path>
-          <path d="M48.0394 25.9621H46.8V24.629H48.0394V25.9621Z"></path>
-        </svg>
-        <div className="flex flex-col items-center text-center">
-          <h1 className="max-w-xs text-2xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            Ready for your first task
-          </h1>
-        </div>
+          <Container>
+            <div className="grid gap-10 rounded-3xl border border-white/10 bg-white/[0.03] p-8 md:grid-cols-2 md:items-center md:p-12">
+              <div>
+                <p className="text-xs font-medium tracking-[0.26em] text-white/60">
+                  DISCOVERY AS DIAGNOSTIC
+                </p>
+                <h2 className="mt-4 text-balance text-3xl font-semibold leading-tight tracking-tight text-white">
+                  Schedule a discovery call
+                </h2>
+                <p className="mt-4 text-sm leading-relaxed text-white/70">
+                  A short, focused conversation to identify where operational signal is
+                  leaking—inventory certainty, production flow, logistics health, or
+                  distribution performance.
+                </p>
+
+                <ul className="mt-6 space-y-2 text-sm text-white/75">
+                  {[
+                    "Map the current workflow and where decisions stall",
+                    "Identify the minimum data needed for real-time visibility",
+                    "Define an implementation path with measurable outcomes",
+                  ].map((b) => (
+                    <li key={b} className="flex gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-cyan-200/70"
+                      />
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <PrimaryButton
+                    href={BOOKING_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    ariaLabel="Open calendar (opens in a new tab)"
+                    className="gap-2"
+                  >
+                    <span>Open calendar</span>
+                    <span aria-hidden="true">↗</span>
+                  </PrimaryButton>
+                  <SecondaryButton href={`mailto:${CONTACT_EMAIL}`} className="gap-2">
+                    <span>Email us</span>
+                    <span className="text-white/60">{CONTACT_EMAIL}</span>
+                  </SecondaryButton>
+                </div>
+
+                <p className="mt-5 text-xs text-white/55">
+                  Prefer to stay internal? Bookings open in a new tab. Email works too.
+                </p>
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-black/40 p-6">
+                <h3 className="text-sm font-semibold tracking-tight text-white">
+                  What we typically need
+                </h3>
+                <div className="mt-4 grid gap-4">
+                  {[
+                    {
+                      title: "Your operational goals",
+                      text: "What needs to be more predictable in the next 90 days.",
+                    },
+                    {
+                      title: "Where data lives",
+                      text: "ERP, WMS, TMS, spreadsheets—whatever exists today.",
+                    },
+                    {
+                      title: "Where time is lost",
+                      text: "Reconciliation, missed handoffs, manual tracking, or escalations.",
+                    },
+                  ].map((i) => (
+                    <div
+                      key={i.title}
+                      className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                    >
+                      <p className="text-sm font-medium text-white">{i.title}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-white/65">
+                        {i.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <p className="text-xs font-medium tracking-[0.22em] text-white/60">
+                    RESPONSE TIME
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/75">
+                    We respond within one business day.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Container>
+        </section>
       </main>
+
+      <footer className="border-t border-white/10 py-14">
+        <Container>
+          <div className="grid gap-10 md:grid-cols-3">
+            <div>
+              <p className="text-sm font-semibold tracking-wide text-white">
+                Madeea.io
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-white/65">
+                Invisible AI systems for operational clarity—designed, deployed, and
+                supported as a long-term partner.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-8 text-sm">
+              <div>
+                <p className="text-xs font-medium tracking-[0.22em] text-white/60">
+                  Navigate
+                </p>
+                <ul className="mt-4 space-y-3 text-white/70">
+                  <li>
+                    <a className="transition hover:text-white" href="#capabilities">
+                      Capabilities
+                    </a>
+                  </li>
+                  <li>
+                    <a className="transition hover:text-white" href="#process">
+                      How it works
+                    </a>
+                  </li>
+                  <li>
+                    <a className="transition hover:text-white" href="#results">
+                      Results
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p className="text-xs font-medium tracking-[0.22em] text-white/60">
+                  Contact
+                </p>
+                <ul className="mt-4 space-y-3 text-white/70">
+                  <li>
+                    <a
+                      className="transition hover:text-white"
+                      href={BOOKING_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Schedule call
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      className="transition hover:text-white"
+                      href={`mailto:${CONTACT_EMAIL}`}
+                    >
+                      {CONTACT_EMAIL}
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="md:text-right">
+              <PrimaryButton href="#schedule" className="w-full md:w-auto">
+                Schedule Discovery Call
+              </PrimaryButton>
+              <p className="mt-4 text-xs text-white/50">
+                © Madeea. All rights reserved.
+              </p>
+            </div>
+          </div>
+        </Container>
+      </footer>
     </div>
   );
 }
